@@ -1,0 +1,20 @@
+# Terraformのローカル状態・キャッシュ
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# 実際の値を含む変数ファイル（*.example のみコミットする）
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+.terraformrc
+terraform.rc
