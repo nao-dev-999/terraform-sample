@@ -1,0 +1,52 @@
+# envs/dev/terraform.tfvars.example
+#
+# このファイルをコピーして terraform.tfvars を作成し、実際の値を設定してください。
+# terraform.tfvars自体はリポジトリにコミットしないでください（.gitignore参照）。
+#
+#   cp terraform.tfvars.example terraform.tfvars
+
+project    = "ec-api-test"
+env        = "dev"
+aws_region = "ap-northeast-1"
+
+# --- VPC（第5章） ---
+vpc_cidr              = "10.0.0.0/16"
+public_subnet_cidrs   = ["10.0.0.0/24", "10.0.1.0/24"]
+private_subnet_cidrs  = ["10.0.10.0/24", "10.0.11.0/24"]
+availability_zones    = ["ap-northeast-1a", "ap-northeast-1c"]
+nat_gateway_count     = 1 # devはコスト優先で1台。本番はAZ数分（13.5.1参照）
+
+# --- ALB（第8章） ---
+alb_enable_deletion_protection = false
+alb_maintenance_mode_enabled   = false
+
+# --- WAF（第9章） ---
+waf_general_rate_limit = 2000
+waf_auth_rate_limit    = 300
+
+# --- ECS Fargate（第6章） ---
+app_image_tag    = "latest"
+flyway_image_tag = "latest"
+batch_image_tag  = "latest"
+task_cpu          = "512"
+task_memory       = "1024"
+desired_count     = 2
+ecs_min_capacity  = 2
+ecs_max_capacity  = 4
+
+# --- RDS（第7章） ---
+rds_instance_class = "db.t4g.micro"
+rds_multi_az       = false
+
+# --- CI/CDパイプライン（第10章） ---
+github_repository      = "your-org/your-repo"
+github_branch           = "main"
+enable_manual_approval  = false
+
+# --- 監視・アラート（第14章） ---
+alarm_notification_emails = ["you@example.com"]
+
+# --- コスト・コンプライアンス ---
+monthly_budget_limit_usd   = 100
+budget_notification_emails = ["you@example.com"]
+config_notification_emails = ["you@example.com"]
